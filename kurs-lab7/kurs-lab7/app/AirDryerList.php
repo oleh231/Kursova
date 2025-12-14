@@ -49,7 +49,8 @@ class AirDryerList extends BaseList{
         global $conn;
         $sql = "SELECT airdryers.*, princsofwork.name princofworkname, spheresofservice.name sphereofservicename FROM airdryers
         INNER JOIN princsofwork ON princsofwork.id=airdryers.princofworkid 
-        INNER JOIN spheresofservice ON spheresofservice.id=airdryers.sphereofserviceid";
+        INNER JOIN spheresofservice ON spheresofservice.id=airdryers.sphereofserviceid 
+        ORDER BY airdryers.id";
         $result = $conn->query($sql);
 
         if ($result->num_rows > 0) {

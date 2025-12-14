@@ -1,20 +1,20 @@
 const contentTabs=document.querySelectorAll('.tab-content');
-const princsOfWorkUrl=`http://localhost/kursova/kurs-lab6/kurs-lab6/api/PrincsOfWork.php`;
+const princsOfWorkUrl=`http://localhost/kursova/kurs-lab7/kurs-lab7/api/PrincsOfWork`;
 const princsOfWorkTableBody=document.querySelector('#princofworkTable tbody');
 const princsOfWorkForm=document.getElementById('princofworkForm');
-const spheresOfServiceUrl=`http://localhost/kursova/kurs-lab6/kurs-lab6/api/SpheresOfService.php`;
+const spheresOfServiceUrl=`http://localhost/kursova/kurs-lab7/kurs-lab7/api/SpheresOfService`;
 const spheresOfServiceTableBody=document.querySelector('#sphereofserviceTable tbody');
 const spheresOfServiceForm=document.getElementById('sphereofserviceForm');
-const propertiesUrl=`http://localhost/kursova/kurs-lab6/kurs-lab6/api/Properties.php`;
+const propertiesUrl=`http://localhost/kursova/kurs-lab7/kurs-lab7/api/Properties`;
 const propertiesTableBody=document.querySelector('#propertyTable tbody');
 const propertiesForm=document.getElementById('propertyForm');
-const airDryersUrl=`http://localhost/kursova/kurs-lab6/kurs-lab6/api/AirDryers.php`;
+const airDryersUrl=`http://localhost/kursova/kurs-lab7/kurs-lab7/api/AirDryers`;
 const airDryersTableBody=document.querySelector('#airDryerTable tbody');
 const airDryersForm=document.getElementById('airDryerForm');
 const loginForm=document.getElementById('loginForm');
 const princOfWorkDropdown=document.querySelector('#airDryerForm select[name="princofworkid"]');
 const sphereOfServiceDropdown=document.querySelector('#airDryerForm select[name="sphereofserviceid"]');
-const profileUrl=`http://localhost/kursova/kurs-lab6/kurs-lab6/api/Profile.php`;
+const profileUrl=`http://localhost/kursova/kurs-lab7/kurs-lab7/api/Profile`;
 function getLoginInfo(){
     fetch(profileUrl)
     .then(response => {
