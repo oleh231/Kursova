@@ -116,5 +116,21 @@ class AirDryerList extends BaseList{
             }
         }
     }
+    public function getAllFromDatabaseBySearchCriteria($search){
+        global $conn;
+        $stmt = $conn->prepare("SELECT airdryers.*, princsofwork.name princofworkname, spheresofservice.name sphereofservicename FROM airdryers
+        INNER JOIN princsofwork ON princsofwork.id=airdryers.princofworkid
+        INNER JOIN spheresofservice ON spheresofservice.id=airdryers.sphereofserviceid WHERE airdryers.vendor LIKE ? OR airdryers.model LIKE ? OR princsofwork.name LIKE ? OR spheresofservice.name LIKE ?
+        ORDER BY airdryers.id");
+        $stmt->bind_param("ssss", $search,$search,$search,$search);
+        $search="%".$search."%";
+        $stmt->execute();
+        $result = $stmt->get_result();
+        if ($result->num_rows > 0) {
+        while($row = $result->fetch_assoc()) {
+            $this->add($row);
+        }
+        }
+    }
 }
 ?>

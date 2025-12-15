@@ -1,20 +1,21 @@
 const contentTabs=document.querySelectorAll('.tab-content');
-const princsOfWorkUrl=`http://localhost/kursova/kurs-lab7/kurs-lab7/api/PrincsOfWork`;
+const princsOfWorkUrl=`http://localhost/kursova/kurs-lab8/kurs-lab8/api/PrincsOfWork`;
 const princsOfWorkTableBody=document.querySelector('#princofworkTable tbody');
 const princsOfWorkForm=document.getElementById('princofworkForm');
-const spheresOfServiceUrl=`http://localhost/kursova/kurs-lab7/kurs-lab7/api/SpheresOfService`;
+const spheresOfServiceUrl=`http://localhost/kursova/kurs-lab8/kurs-lab8/api/SpheresOfService`;
 const spheresOfServiceTableBody=document.querySelector('#sphereofserviceTable tbody');
 const spheresOfServiceForm=document.getElementById('sphereofserviceForm');
-const propertiesUrl=`http://localhost/kursova/kurs-lab7/kurs-lab7/api/Properties`;
+const propertiesUrl=`http://localhost/kursova/kurs-lab8/kurs-lab8/api/Properties`;
 const propertiesTableBody=document.querySelector('#propertyTable tbody');
 const propertiesForm=document.getElementById('propertyForm');
-const airDryersUrl=`http://localhost/kursova/kurs-lab7/kurs-lab7/api/AirDryers`;
+const airDryersUrl=`http://localhost/kursova/kurs-lab8/kurs-lab8/api/AirDryers`;
 const airDryersTableBody=document.querySelector('#airDryerTable tbody');
 const airDryersForm=document.getElementById('airDryerForm');
 const loginForm=document.getElementById('loginForm');
 const princOfWorkDropdown=document.querySelector('#airDryerForm select[name="princofworkid"]');
 const sphereOfServiceDropdown=document.querySelector('#airDryerForm select[name="sphereofserviceid"]');
-const profileUrl=`http://localhost/kursova/kurs-lab7/kurs-lab7/api/Profile`;
+const profileUrl=`http://localhost/kursova/kurs-lab8/kurs-lab8/api/Profile`;
+const searchForm=document.getElementById('searchForm');
 function getLoginInfo(){
     fetch(profileUrl)
     .then(response => {
@@ -33,7 +34,7 @@ function getLoginInfo(){
             displayPrincsOfWork();
             displaySpheresOfService();
             displayProperties();
-            displayAirDryers();
+            displayAirDryers('');
         }
     })
     .catch(error => {
@@ -140,8 +141,12 @@ function displayProperties(){
         console.error('There was a problem with the fetch operation:', error);
     });
 }
-function displayAirDryers(){
-    fetch(airDryersUrl)
+function displayAirDryers(search){
+    let url=airDryersUrl;
+    if(search!=''){
+        url+='?search='+search;
+    }
+    fetch(url)
     .then(response => {
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
@@ -178,6 +183,11 @@ function displayAirDryers(){
         console.error('There was a problem with the fetch operation:', error);
     });
 }
+searchForm.addEventListener("submit", function(event) {
+        event.preventDefault(); 
+        displayAirDryers(document.querySelector('#searchForm input[name="search"]').value);
+        searchForm.reset();
+    });
  princsOfWorkForm.addEventListener("submit", function(event) {
         event.preventDefault(); 
         const dataToSend = {
@@ -246,7 +256,7 @@ function displayAirDryers(){
                     displayPrincsOfWork();
                     displaySpheresOfService();
                     displayProperties();
-                    displayAirDryers();
+                    displayAirDryers('');
                 }
             })
             .catch(error => {
@@ -367,7 +377,7 @@ function displayAirDryers(){
             }
             airDryersForm.reset();
             document.querySelector('#airDryerForm input[name="id"]').value='';
-            displayAirDryers();
+            displayAirDryers('');
         });
 
     });
@@ -468,7 +478,7 @@ document.addEventListener('click', function(event) {
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
-            displayAirDryers();
+            displayAirDryers('');
         });    
   } else if (event.target.classList.contains('edit-airDryer-btn')) {
     event.preventDefault();

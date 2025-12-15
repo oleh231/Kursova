@@ -1,6 +1,6 @@
 <IfModule mod_rewrite.c>
 RewriteEngine On
-RewriteBase /kursova/kurs-lab7/kurs-lab7/api/
+RewriteBase /kursova/kurs-lab8/kurs-lab8/api/
 
 # Redirect all requests to index.php
 RewriteCond %{REQUEST_FILENAME} !-f

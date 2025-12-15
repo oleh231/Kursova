@@ -46,11 +46,14 @@ if($_SERVER['REQUEST_METHOD']=='POST'){
                 $a->updateAirDryerProperty($_POST['id'],$propArray[$i]['id'],$_POST['prop-'.$propArray[$i]['id']]);
             }
         }
-        header('Location: AirDryers.php');
     }
-    $a->getAllFromDatabase();
+    header('Location: AirDryers.php');
 } else{
-    $a->getAllFromDatabase();
+    if(isset($_GET['search'])){
+        $a->getAllFromDatabaseBySearchCriteria($_GET['search']);
+    }else{
+        $a->getAllFromDatabase();
+    }
     if(isset($_GET['action'])&&$_GET['action']=='delete'){
         $a->deleteFromDatabaseById($_GET['id']);
         header('Location: AirDryers.php');
@@ -79,6 +82,10 @@ if($_SERVER['REQUEST_METHOD']=='POST'){
             <h1>Осушувачі повітря</h1>
             <div class="row">
                 <div class="col-md-8">
+                    <form method="GET">
+                        <input type="text" required name="search" placeholder="Шукати"/>
+                        <button type="submit" class="btn btn-primary">Пошук</button>
+                    </form>
                     <table class="table">
                         <thead>
                             <tr>
