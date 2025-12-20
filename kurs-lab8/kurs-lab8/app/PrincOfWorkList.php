@@ -51,20 +51,18 @@ class PrincOfWorkList extends BaseList{
         $result = $conn->query($sql);
 
         if ($result->num_rows > 0) {
-        // output data of each row
-        while($row = $result->fetch_assoc()) {
-            $this->add($row);
+        while($row = $result->fetch_assoc()) {//Кожен рядок перетворюється на асоціативний масив
+            $this->add($row);//додає рядок у список об’єктів класу
         }
         }
     }
-    public function getAllFromDatabaseById($id){
+    public function getAllFromDatabaseById($id){//Повертає один запис з таблиці за конкретним id
         global $conn;
         $stmt = $conn->prepare("SELECT * FROM princsofwork WHERE id=?");
         $stmt->bind_param("s", $id);
         $stmt->execute();
         $result = $stmt->get_result();
         if ($result->num_rows > 0) {
-        // output data of each row
         while($row = $result->fetch_assoc()) {
             return $row;
         }
@@ -72,7 +70,7 @@ class PrincOfWorkList extends BaseList{
             return null;
         }
     }
-    
+
     public function insertIntoDatabase($params){
         global $conn;
         $stmt = $conn->prepare("INSERT INTO princsofwork VALUES (DEFAULT, ?)");

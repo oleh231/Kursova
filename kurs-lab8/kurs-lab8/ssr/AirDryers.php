@@ -3,7 +3,7 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 session_start();
-if(!$_SESSION['user']){
+if(!$_SESSION['user']){ //якщо користувач не заданий щоб повернула на логін
     header('Location: login.php');
 }
 require_once('../app/AirDryerList.php');
@@ -20,8 +20,8 @@ $propArray=$propList->getAsAssocArray();
 $a = new AirDryerList();
 $item=null;
 $itemProps=[];
-if($_SERVER['REQUEST_METHOD']=='POST'){
-    if($_POST['id']==""){
+if($_SERVER['REQUEST_METHOD']=='POST'){ //вводимо дані у формі нажимаємо зберегти, тоді на сервер прилітає пост запит із параметрами
+    if($_POST['id']==""){ //якщо пустий то виконується додававння, якщо задане то буде те що else
         $airDryerid=$a->insertIntoDatabase(['vendor'=>$_POST['vendor'], 
         'model'=>$_POST['model'],
         'princofworkid'=>$_POST['princOfWorkid'],
@@ -35,13 +35,13 @@ if($_SERVER['REQUEST_METHOD']=='POST'){
         }
     } else{
         $propArray=$propList->getAsAssocArray();
-        $a->updateDatabaseById(['id'=>$_POST['id'],
+        $a->updateDatabaseById(['id'=>$_POST['id'], 
         'vendor'=>$_POST['vendor'], 
         'model'=>$_POST['model'],
         'princofworkid'=>$_POST['princOfWorkid'],
         'sphereofserviceid'=>$_POST['sphereOfServiceid'],   
         'price'=>$_POST['price']]);
-        for ($i=0;$i<count($propArray);$i++){
+        for ($i=0;$i<count($propArray);$i++){ //передавання id доданого аірдруеру для додавання відповідних йому характеристик
             if(isset($_POST['prop-'.$propArray[$i]['id']])){
                 $a->updateAirDryerProperty($_POST['id'],$propArray[$i]['id'],$_POST['prop-'.$propArray[$i]['id']]);
             }
@@ -49,12 +49,12 @@ if($_SERVER['REQUEST_METHOD']=='POST'){
     }
     header('Location: AirDryers.php');
 } else{
-    if(isset($_GET['search'])){
+    if(isset($_GET['search'])){ //пошук інфи та отримання всіх даних
         $a->getAllFromDatabaseBySearchCriteria($_GET['search']);
     }else{
-        $a->getAllFromDatabase();
+        $a->getAllFromDatabase(); 
     }
-    if(isset($_GET['action'])&&$_GET['action']=='delete'){
+    if(isset($_GET['action'])&&$_GET['action']=='delete'){ //видалення і підтягування інфи при редагуванні
         $a->deleteFromDatabaseById($_GET['id']);
         header('Location: AirDryers.php');
     } else if(isset($_GET['action'])&&$_GET['action']=='update'){
@@ -69,6 +69,7 @@ if($_SERVER['REQUEST_METHOD']=='POST'){
         <meta charset="utf-8"/>
         <title>Осушувачі повітря</title>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">    
+        <link rel="stylesheet" href="./style/custom.css">
     </head>
     <body>
         <div class="container">
@@ -104,7 +105,7 @@ if($_SERVER['REQUEST_METHOD']=='POST'){
                         </tbody>
                     </table>
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-4 ">
                     <form method="POST">
                         <p>
                             <input type="text" name="vendor" value="<?php echo $item?$item['vendor']:'';?>" class="form-control" placeholder="Виробник" required/>
@@ -121,7 +122,7 @@ if($_SERVER['REQUEST_METHOD']=='POST'){
                         <p>
                             <input type="text" name="price" value="<?php echo $item?$item['price']:'';?>" class="form-control" placeholder="Ціна" required/>
                         </p>
-                        <?php echo $propList->getAsInputGroup($itemProps); ?>
+                        <?php echo $propList->getAsInputGroup($itemProps); ?> <!--щоб виводити групу полів для вводу полів характеристик-->
                         <p>
                             <input type="hidden" name="id" value="<?php echo $item?$item['id']:'';?>"/>
                             <button class="btn btn-success" type="submit">Зберегти</button>

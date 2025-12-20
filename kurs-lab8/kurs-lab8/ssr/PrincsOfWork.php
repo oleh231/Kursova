@@ -22,12 +22,12 @@ if($_SERVER['REQUEST_METHOD']=='POST'){
     $a->getAllFromDatabase();
     if(isset($_GET['action'])&&$_GET['action']=='delete'){
         $a->deleteFromDatabaseById($_GET['id']);
-        header('Location: PrincsOfWork.php');
-    } else if(isset($_GET['action'])&&$_GET['action']=='update'){
+        header('Location: PrincsOfWork.php'); //відправляє на відповідну сторінку
+    } else if(isset($_GET['action'])&&$_GET['action']=='update'){ //isset перевіряє чи задана певна змінна або елемент масиву 
         $item=$a->getById($_GET['id']);
     }
     
-}$json_data = file_get_contents('php://input');
+}$json_data = file_get_contents('php://input');//означає зчитування даних HTTP-запиту, які прийшли на сервер.
 
 ?>
 <html>
@@ -35,6 +35,7 @@ if($_SERVER['REQUEST_METHOD']=='POST'){
         <meta charset="utf-8"/>
         <title>Принципи роботи</title>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">    
+        <link rel="stylesheet" href="./style/custom.css">
     </head>
     <body>
         <div class="container">

@@ -73,17 +73,16 @@ class AirDryer extends BaseEntity{
                 'sphereOfServiceid'=>$this->sphereOfServiceid
                 ];
     }
-    public function getAirDryersProperties(){
-        global $conn;
+    public function getAirDryersProperties(){//отримати властивості airdryer 
+        global $conn; //conn це об'єкт з'єднання з MySQL
         $stmt = $conn->prepare("SELECT airdryerproperties.*, properties.name, properties.units FROM airdryerproperties
-        INNER JOIN properties ON properties.id=airdryerproperties.propertyid WHERE airdryerid=?");
-        $stmt->bind_param("s", $this->id);
-        $stmt->execute();
-        $result = $stmt->get_result();
-        $array=[];
-        if ($result->num_rows > 0) {
-        // output data of each row
-        while($row = $result->fetch_assoc()) {
+        INNER JOIN properties ON properties.id=airdryerproperties.propertyid WHERE airdryerid=?");//підготовлений sql запит, ? це плейсхолдер, місце куди підставиться значення пізніше
+        $stmt->bind_param("s", $this->id); //підставляє значення замість ?(s - це означає string). захищає від sql ін'єкцій(База даних починає виконувати не те, що задумав програміст, а те, що підсунув користувач.)
+        $stmt->execute();//Виконує SQL-запит на сервері MySQL
+        $result = $stmt->get_result();//отримує результат запиту у вигляді об’єкта, З ним можна працювати як з таблицею результатів
+        $array=[]; //Створюється порожній масив, У нього будуть складатися рядки з БД
+        if ($result->num_rows > 0) {//перевіряє чи є хоч один рядок у результаті запиту
+        while($row = $result->fetch_assoc()) { // Цикл проходить по кожному рядку результату, fetch_assoc - повертає рядок як асоціативний масив
             array_push($array,$row);
         }
         } 

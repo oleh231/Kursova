@@ -1,6 +1,6 @@
 <?php
 $path= $_SERVER['REQUEST_URI'];
-if(str_contains($path, 'PrincsOfWork')){
+if(str_contains($path, 'PrincsOfWork')){ 
     require_once('./PrincsOfWork.php');
 } else if(str_contains($path, 'SpheresOfService')){
     require_once('./SpheresOfService.php');

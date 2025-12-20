@@ -72,7 +72,7 @@ class PropertyList extends BaseList{
             return null;
         }
     }
-    public function getAsInputGroup($itemProps){
+    public function getAsInputGroup($itemProps){ //щоб ми могли заповнювати кожну властивість в окремому полі
         $inputContent='';
         for ($i=0;$i<count($this->list);$i++){
             $isValueSet=false;
