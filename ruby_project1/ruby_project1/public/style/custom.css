@@ -81,6 +81,8 @@ button[type="submit"].btn-primary {
     box-shadow: 0 10px 25px rgba(0,0,0,0.05);
     overflow: hidden;
     border: 1px solid var(--border-color);
+    padding-left: 0px;
+    padding-right: 0px;
 }
 
 .table thead th {
@@ -91,9 +93,10 @@ button[type="submit"].btn-primary {
     text-align: left;
 }
 
+/* --- ВИПРАВЛЕННЯ: ЗМЕНШЕНІ ВІДСТУПИ --- */
 .table td {
-    padding: 18px 12px !important;
-    vertical-align: top !important;
+    padding: 8px 12px !important;       /* Зменшено з 18px */
+    vertical-align: middle !important;  /* Центрування тексту по висоті */
     border-bottom: 1px solid #f1f5f9;
 }
 
@@ -108,14 +111,7 @@ button[type="submit"].btn-primary {
     white-space: nowrap;
 }
 
-/* Колонка характеристик */
-.table td:nth-child(7) {
-    white-space: pre-line !important;
-    line-height: 1.6 !important;
-    min-width: 220px;
-}
-
-/* --- 3. ФОРМА ТА СТРУКТУРА --- */
+/* --- 3. ФОРМА ТА СТРУКТУРА (Загальні) --- */
 .row {
     display: flex !important;
     flex-wrap: nowrap !important;
@@ -126,6 +122,7 @@ button[type="submit"].btn-primary {
 .col-md-8 { flex: 1 1 auto !important; min-width: 0 !important; }
 .col-md-4 { flex: 0 0 350px !important; }
 
+/* Стилі форми всередині колонок (для дашборду) */
 .col-md-4 form {
     background-color: #ffffff;
     padding: 25px;
@@ -141,6 +138,7 @@ button[type="submit"].btn-primary {
     margin-bottom: 10px !important;
     width: 100%;
     font-size: var(--base-font-size) !important;
+    box-sizing: border-box; /* Щоб padding не ламав ширину */
 }
 
 /* --- 4. КНОПКИ ДІЙ У ФОРМІ ТА ТАБЛИЦІ --- */
@@ -164,48 +162,45 @@ button[type="submit"].btn-primary {
 .btn-success:hover, .btn-warning:hover, .btn-danger:hover {
     opacity: 0.9;
 }
-/* Обмежуємо ширину, щоб вони не розтягувалися на інших сторінках */
+
+/* Обмежуємо ширину кнопок у таблиці */
 .table .btn-warning, 
 .table .btn-danger,
 .table .btn-outline-warning,
 .table .btn-outline-danger {
-    display: inline-block !important; /* Робить кнопку компактною */
-    width: 140px !important;          /* Фіксована ширина для всіх сторінок */
+    display: inline-block !important; 
+    width: 140px !important;          
     padding: 8px 12px !important;
-    font-size: 0.9rem !important;     /* Трохи менший шрифт, щоб текст вліз у 140px */
+    font-size: 0.9rem !important;    
 }
 
 /* --- 5. НОВІ СТИЛІ ДЛЯ СТОРІНКИ ВХОДУ --- */
+/* Використовуйте цей клас замість .row на сторінці логіну */
 .auth-container {
     display: flex;
-    flex-direction: column;
+    flex-direction: column; /* Розміщує елементи один над одним */
     align-items: center;    /* Центрує по горизонталі */
     justify-content: center;
-    min-height: 80vh;       /* Розтягує контейнер на 80% висоти екрана */
+    min-height: 80vh;       /* Центрує по вертикалі екрана */
     gap: 20px;
     width: 100%;
 }
 
+.auth-container h2, 
 .auth-container h1 {
     text-align: center;
     margin: 0;
     font-size: 2rem;
     color: var(--text-main);
-    font-weight: 700;
 }
 
-/* Сама картка форми */
+/* Форма входу */
 .auth-container form {
     width: 100%;
-    max-width: 400px;       /* Обмеження ширини, щоб не була на весь екран */
+    max-width: 400px; /* Обмеження ширини */
     background-color: #ffffff;
     padding: 30px;
     border-radius: var(--main-radius);
-    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1); /* Трохи більша тінь */
     border-top: 5px solid var(--primary-color); /* Синя смужка зверху */
-}
-
-/* Адаптація заголовка форми, якщо він всередині */
-.auth-container form p {
-    margin-bottom: 15px;
 }

@@ -1,0 +1,34 @@
+<% @title = 'Осушувачі повітря' %>
+<h1>Осушувачі повітря</h1>
+<div class="row">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Модель</th>
+                <th>Виробник</th>
+                <th>Принцип роботи</th>
+                <th>Сфера обслуговування</th>
+                <th>Ціна</th>
+                <th>Характеристики</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% @list.each do |item| %>
+            <tr>
+                <td><%= item.id %></td>
+                <td><%= item.model %></td>
+                <td><%= item.vendor %></td>
+                <td><%= item.princ_name %></td>
+                <td><%= item.sphere_name %></td>
+                <td><%= item.price %></td>
+                <td>
+                    <% item.properties.each do |prop| %>
+                        <%= prop[:name] %>: <%= prop[:value] %> <%= prop[:units] %><br>
+                    <% end %>
+                </td>
+            </tr>
+            <% end %>
+        </tbody>
+    </table>
+</div>

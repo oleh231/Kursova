@@ -1,0 +1,22 @@
+<% @title = 'Характеристики' %>
+<h1>Характеристики</h1>
+<div class="row">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Назва</th>
+                <th>Одиниці вимірювання</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% @list.each do |item| %>
+            <tr>
+                <td><%= item.id %></td>
+                <td><%= item.name %></td>
+                <td><%= item.units %></td>
+            </tr>
+            <% end %>
+        </tbody>
+    </table>
+</div>
