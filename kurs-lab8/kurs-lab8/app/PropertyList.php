@@ -49,9 +49,7 @@ class PropertyList extends BaseList{
         global $conn;
         $sql = "SELECT * FROM properties";
         $result = $conn->query($sql);
-
         if ($result->num_rows > 0) {
-        // output data of each row
         while($row = $result->fetch_assoc()) {
             $this->add($row);
         }
@@ -64,7 +62,6 @@ class PropertyList extends BaseList{
         $stmt->execute();
         $result = $stmt->get_result();
         if ($result->num_rows > 0) {
-        // output data of each row
         while($row = $result->fetch_assoc()) {
             return $row;
         }
@@ -72,7 +69,7 @@ class PropertyList extends BaseList{
             return null;
         }
     }
-    public function getAsInputGroup($itemProps){ //щоб ми могли заповнювати кожну властивість в окремому полі
+    public function getAsInputGroup($itemProps){
         $inputContent='';
         for ($i=0;$i<count($this->list);$i++){
             $isValueSet=false;

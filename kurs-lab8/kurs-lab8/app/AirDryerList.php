@@ -45,13 +45,13 @@ class AirDryerList extends BaseList{
         }
         fclose($fp);
     }
-    public function getAllFromDatabase(){//завантажує всі осушувачі з БД і додає їх у поточний список об’єктів.
+    public function getAllFromDatabase(){
         global $conn;
         $sql = "SELECT airdryers.*, princsofwork.name princofworkname, spheresofservice.name sphereofservicename FROM airdryers
         INNER JOIN princsofwork ON princsofwork.id=airdryers.princofworkid 
         INNER JOIN spheresofservice ON spheresofservice.id=airdryers.sphereofserviceid 
         ORDER BY airdryers.id";
-        $result = $conn->query($sql);//Виконання звичайного SQL-запиту
+        $result = $conn->query($sql);
 
         if ($result->num_rows > 0) {
         while($row = $result->fetch_assoc()) {
@@ -59,31 +59,30 @@ class AirDryerList extends BaseList{
         }
         }
     }
-    public function getAllFromDatabaseById($id){//Повертає один осушувач за ID.
+    public function getAllFromDatabaseById($id){
         global $conn;
         $stmt = $conn->prepare("SELECT airdryers.*, princsofwork.name princofworkname, spheresofservice.name sphereofservicename FROM airdryers
         INNER JOIN princsofwork ON princsofwork.id=airdryers.princofworkid 
-        INNER JOIN spheresofservice ON spheresofservice.id=airdryers.sphereofserviceid WHERE id=?");//підготовлений sql запит, ? це плейсхолдер, місце куди підставиться значення пізніше
+        INNER JOIN spheresofservice ON spheresofservice.id=airdryers.sphereofserviceid WHERE id=?");
         $stmt->bind_param("s", $id);
         $stmt->execute();
         $result = $stmt->get_result();
         if ($result->num_rows > 0) {
-        // output data of each row
-        while($row = $result->fetch_assoc()) {//Повертається перший знайдений рядок
+        while($row = $result->fetch_assoc()) {
             return $row;
         }
         } else{
             return null;
         }
     }
-    public function addAirDryerProperty($airdryerid,$propertyid,$value){//Додає властивість до осушувача
+    public function addAirDryerProperty($airdryerid,$propertyid,$value){
         global $conn;
         $stmt = $conn->prepare("INSERT INTO  airdryerproperties  VALUES (DEFAULT, ?,?,?)");
-        $stmt->bind_param("sss", $airdryerid,$propertyid, $value); //передача значень змінних аірдруерід в запит в якості рядків
+        $stmt->bind_param("sss", $airdryerid,$propertyid, $value);
         $stmt->execute();
-        return $conn->insert_id;//щоб потім в частині коду коли визначаємо що хочемо додати новий аірдруер відповідно за тією id додавалося ще й в проперті
+        return $conn->insert_id;
     }
-    public function updateAirDryerProperty($airdryerid,$propertyid,$value){//Оновлює конкретну властивість
+    public function updateAirDryerProperty($airdryerid,$propertyid,$value){
         global $conn;
         $stmt = $conn->prepare("UPDATE `airdryerproperties` SET `value`=? WHERE `airdryerid`=? and `propertyid`=?;");
         $stmt->bind_param("sss", $value,$airdryerid,$propertyid);
@@ -102,7 +101,7 @@ class AirDryerList extends BaseList{
         $stmt->execute();
         return $conn->insert_id;
     }
-    public function updateDatabaseById($params){//Оновлення запису за ID
+    public function updateDatabaseById($params){
         global $conn;
         $stmtCheck = $conn->prepare("SELECT id FROM airdryers WHERE vendor = ? AND model = ? AND id != ?");
         $stmtCheck->bind_param("sss", $params['vendor'], $params['model'], $params['id']);
@@ -113,7 +112,7 @@ class AirDryerList extends BaseList{
         $stmt->execute();
         return true;
     }
-    public function deleteFromDatabaseById($id){//Видаляє осушувач за ID
+    public function deleteFromDatabaseById($id){
         global $conn;
         $stmt = $conn->prepare("DELETE FROM airdryers WHERE id=?");
         $stmt->bind_param("s", $id);
@@ -126,14 +125,14 @@ class AirDryerList extends BaseList{
             }
         }
     }
-    public function getAllFromDatabaseBySearchCriteria($search){//пошук за критерією
+    public function getAllFromDatabaseBySearchCriteria($search){
         global $conn;
         $stmt = $conn->prepare("SELECT airdryers.*, princsofwork.name princofworkname, spheresofservice.name sphereofservicename FROM airdryers
         INNER JOIN princsofwork ON princsofwork.id=airdryers.princofworkid
         INNER JOIN spheresofservice ON spheresofservice.id=airdryers.sphereofserviceid WHERE airdryers.vendor LIKE ? OR airdryers.model LIKE ? OR princsofwork.name LIKE ? OR spheresofservice.name LIKE ?
         ORDER BY airdryers.id");
-        $stmt->bind_param("ssss", $search,$search,$search,$search);//всюди підставляємо замість ? пошуковий запит
-        $search="%".$search."%";//щоб всі search вставилися з спец символами
+        $stmt->bind_param("ssss", $search,$search,$search,$search);
+        $search="%".$search."%";
         $stmt->execute();
         $result = $stmt->get_result();
         if ($result->num_rows > 0) {

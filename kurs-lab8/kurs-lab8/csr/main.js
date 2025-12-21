@@ -1,7 +1,7 @@
-const contentTabs=document.querySelectorAll('.tab-content');// зберігаємо всі вказівники на indext.html
-const princsOfWorkUrl=`http://localhost/kursova/kurs-lab8/kurs-lab8/api/PrincsOfWork`;//адреси до ейнтпойнтів в апі
-const princsOfWorkTableBody=document.querySelector('#princofworkTable tbody');//зберігає селектор для таблиці
-const princsOfWorkForm=document.getElementById('princofworkForm');//зберігає форму
+const contentTabs=document.querySelectorAll('.tab-content');
+const princsOfWorkUrl=`http://localhost/kursova/kurs-lab8/kurs-lab8/api/PrincsOfWork`;
+const princsOfWorkTableBody=document.querySelector('#princofworkTable tbody');
+const princsOfWorkForm=document.getElementById('princofworkForm');
 const spheresOfServiceUrl=`http://localhost/kursova/kurs-lab8/kurs-lab8/api/SpheresOfService`;
 const spheresOfServiceTableBody=document.querySelector('#sphereofserviceTable tbody');
 const spheresOfServiceForm=document.getElementById('sphereofserviceForm');
@@ -12,8 +12,8 @@ const airDryersUrl=`http://localhost/kursova/kurs-lab8/kurs-lab8/api/AirDryers`;
 const airDryersTableBody=document.querySelector('#airDryerTable tbody');
 const airDryersForm=document.getElementById('airDryerForm');
 const loginForm=document.getElementById('loginForm');
-const princOfWorkDropdown=document.querySelector('#airDryerForm select[name="princofworkid"]');//додавання дропдауна
-const sphereOfServiceDropdown=document.querySelector('#airDryerForm select[name="sphereofserviceid"]'); //додавання дропдауна
+const princOfWorkDropdown=document.querySelector('#airDryerForm select[name="princofworkid"]');
+const sphereOfServiceDropdown=document.querySelector('#airDryerForm select[name="sphereofserviceid"]');
 const profileUrl=`http://localhost/kursova/kurs-lab8/kurs-lab8/api/Profile`;
 const searchForm=document.getElementById('searchForm');
 function getLoginInfo(){
@@ -59,7 +59,7 @@ function displayPrincsOfWork(){
     .then(data => {
         let princsOfWork=data.princsOfWork;
         let content=``;
-        let dropDownOptions=``;//коли додаємо нову опцію в принципах роботи, щоб одразу появилися на сторінці осушувачів повітря
+        let dropDownOptions=``;
         for (let i=0;i<princsOfWork.length;i++){
             dropDownOptions+=`<option value="${princsOfWork[i].id}">${princsOfWork[i].name}</option>`;
             content+=`<tr>
@@ -132,7 +132,7 @@ function displayProperties(){
                 </tr>`;
                 inputsContent+=`<p>
             <input type="text" class="form-control prop-input" required placeholder="${properties[i].name} ${properties[i].units}" name="prop_${properties[i].id}"/>
-            </p>` //заносимо пропертіс як поля вводу, щоб вони відображалися на сторінці аірдруерс
+            </p>`
         }
         propertiesTableBody.innerHTML=content;
         document.getElementById('propertiesInputContainer').innerHTML=inputsContent;

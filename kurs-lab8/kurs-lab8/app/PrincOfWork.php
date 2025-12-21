@@ -47,8 +47,8 @@ class PrincOfWork extends BaseEntity{
         $this->id=null;
         $this->name=null;
     }
-    public function getAsOption($isSelected){//Метод дозволяє швидко перетворити об’єкт (наприклад, AirDryer) на HTML-опцію для <select>
-        if($isSelected){//параметр, який визначає, чи обрати цю опцію як активну. Метод повертає рядок HTML
+    public function getAsOption($isSelected){
+        if($isSelected){
             return "<option value='$this->id' selected>$this->name</option>";
         } else{
             return "<option value='$this->id'>$this->name</option>";

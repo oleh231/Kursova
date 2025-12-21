@@ -64,7 +64,6 @@ class SphereOfServiceList extends BaseList{
         $stmt->execute();
         $result = $stmt->get_result();
         if ($result->num_rows > 0) {
-        // output data of each row
         while($row = $result->fetch_assoc()) {
             return $row;
         }
@@ -72,7 +71,6 @@ class SphereOfServiceList extends BaseList{
             return null;
         }
     }
-    
     public function insertIntoDatabase($params){
         global $conn;
         $stmtCheck = $conn->prepare("SELECT id FROM spheresofservice WHERE name = ?");
