@@ -8,8 +8,31 @@ if(!$_SESSION['user']){
 }
 require_once('../app/SphereOfServiceList.php');
 $item=null;
-$a = new SphereOfServiceList();
-$a->getAllFromDatabase();
+$errorMessage = '';
+if($_SERVER['REQUEST_METHOD']=='POST'){
+    $a = new SphereOfServiceList();
+    $a->getAllFromDatabase();
+    if($_POST['id']==""){
+        $result = $a->insertIntoDatabase(['name'=>$_POST['name']]);
+        if ($result === false) {
+            $errorMessage = "Помилка: Сфера обслуговування вже існує!";
+        }
+    } else{
+        $a->updateDatabaseById(['id'=>$_POST['id'],'name'=>$_POST['name']]);
+        header('Location: SpheresOfService.php');
+    }
+} else{
+    $a = new SphereOfServiceList();
+    $a->getAllFromDatabase();
+    if(isset($_GET['action'])&&$_GET['action']=='delete'){
+        $a->deleteFromDatabaseById($_GET['id']);
+        header('Location: SpheresOfService.php');
+    } else if(isset($_GET['action'])&&$_GET['action']=='update'){
+        $item=$a->getById($_GET['id']);
+    }
+    
+}$json_data = file_get_contents('php://input');
+
 ?>
 <html>
     <head>
@@ -29,17 +52,34 @@ $a->getAllFromDatabase();
             </ul>
             <h1>Сфери обслуговування</h1>
             <div class="row">
+                <div class="col-md-8">
                     <table class="table">
                         <thead>
                             <tr>
                                 <th>ID</th>
                                 <th>Назва</th>
+                                <th>Дії</th>
                             </tr>
                         </thead>
                         <tbody>
                             <?php echo $a->getAsTableBody();?>
                         </tbody>
                     </table>
+                </div>
+                <div class="col-md-4">
+                    <form method="POST">
+                        <?php if($errorMessage): ?>
+                            <div class="alert alert-danger"><?php echo $errorMessage; ?></div>
+                        <?php endif; ?>
+                        <p>
+                            <input type="text" name="name" value="<?php echo $item?$item['name']:'';?>" class="form-control" placeholder="Назва сфери обслуговування" required/>
+                        </p>
+                        <p>
+                            <input type="hidden" name="id" value="<?php echo $item?$item['id']:'';?>"/>
+                            <button class="btn btn-success" type="submit">Зберегти</button>
+                        </p>
+                    </form>
+                </div>
             </div>
         </div>
     </body>

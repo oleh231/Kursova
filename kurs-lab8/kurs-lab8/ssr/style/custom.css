@@ -174,3 +174,38 @@ button[type="submit"].btn-primary {
     padding: 8px 12px !important;
     font-size: 0.9rem !important;     /* Трохи менший шрифт, щоб текст вліз у 140px */
 }
+
+/* --- 5. НОВІ СТИЛІ ДЛЯ СТОРІНКИ ВХОДУ --- */
+.auth-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;    /* Центрує по горизонталі */
+    justify-content: center;
+    min-height: 80vh;       /* Розтягує контейнер на 80% висоти екрана */
+    gap: 20px;
+    width: 100%;
+}
+
+.auth-container h1 {
+    text-align: center;
+    margin: 0;
+    font-size: 2rem;
+    color: var(--text-main);
+    font-weight: 700;
+}
+
+/* Сама картка форми */
+.auth-container form {
+    width: 100%;
+    max-width: 400px;       /* Обмеження ширини, щоб не була на весь екран */
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: var(--main-radius);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    border-top: 5px solid var(--primary-color); /* Синя смужка зверху */
+}
+
+/* Адаптація заголовка форми, якщо він всередині */
+.auth-container form p {
+    margin-bottom: 15px;
+}
