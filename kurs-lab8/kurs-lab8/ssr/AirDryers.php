@@ -9,11 +9,14 @@ if(!$_SESSION['user']){
 require_once('../app/AirDryerList.php');
 require_once('../app/SphereOfServiceList.php');
 require_once('../app/PrincOfWorkList.php');
+require_once('../app/VendorList.php');
 require_once('../app/PropertyList.php');
 $workList=new PrincOfWorkList();
 $workList->getAllFromDatabase();
 $sphereList=new SphereOfServiceList();
 $sphereList->getAllFromDatabase();
+$vendorList=new VendorList();
+$vendorList->getAllFromDatabase();
 $propList=new PropertyList();
 $propList->getAllFromDatabase();
 $propArray=$propList->getAsAssocArray();
@@ -23,7 +26,7 @@ $errorMessage = '';
 $itemProps=[];
 if($_SERVER['REQUEST_METHOD']=='POST'){
     if($_POST['id']==""){
-        $airDryerid=$a->insertIntoDatabase(['vendor'=>$_POST['vendor'], 
+        $airDryerid=$a->insertIntoDatabase(['vendorid'=>$_POST['vendorid'], 
         'model'=>$_POST['model'],
         'princofworkid'=>$_POST['princOfWorkid'],
         'sphereofserviceid'=>$_POST['sphereOfServiceid'],  
@@ -46,7 +49,7 @@ if($_SERVER['REQUEST_METHOD']=='POST'){
     }
     } else{
         $result = $a->updateDatabaseById(['id'=>$_POST['id'],
-        'vendor'=>$_POST['vendor'], 
+        'vendorid'=>$_POST['vendorid'], 
         'model'=>$_POST['model'],
         'princofworkid'=>$_POST['princOfWorkid'],
         'sphereofserviceid'=>$_POST['sphereOfServiceid'],   
@@ -105,6 +108,7 @@ if($_SERVER['REQUEST_METHOD']=='POST'){
             <ul class="nav">
                 <li><a class="btn btn-outline nav-btn" href="./PrincsOfWork.php">Принципи роботи</a></li>
                 <li><a class="btn btn-outline nav-btn" href="./SpheresOfService.php">Сфера обслуговування</a></li>
+                <li><a class="btn btn-outline nav-btn" href="./Vendors.php">Виробники</a></li>
                 <li><a class="btn btn-outline nav-btn" href="./Properties.php">Характеристики</a></li>
                 <li><a class="btn btn-outline nav-btn" href="./AirDryers.php">Осушувачі повітря</a></li>
                 <li><a class="btn btn-outline nav-btn" href="./logout.php">Вийти</a></li>
@@ -143,7 +147,7 @@ if($_SERVER['REQUEST_METHOD']=='POST'){
                             <input type="text" name="model" value="<?php echo $item?$item['model']:'';?>" class="form-control" placeholder="Модель" required/>
                         </p>
                         <p>
-                            <input type="text" name="vendor" value="<?php echo $item?$item['vendor']:'';?>" class="form-control" placeholder="Виробник" required/>
+                            <select name="vendorid" class="form-select" placeholder="Виробник" required><?php echo $vendorList->getAsSelectOptions($item?$item['vendorid']:'');?></select>
                         </p>
                         <p>
                             <select name="princOfWorkid" class="form-select" placeholder="Принцип роботи" required><?php echo $workList->getAsSelectOptions($item?$item['princOfWorkid']:'');?></select>

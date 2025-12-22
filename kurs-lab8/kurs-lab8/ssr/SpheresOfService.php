@@ -57,6 +57,7 @@ if($_SERVER['REQUEST_METHOD']=='POST'){
             <ul class="nav">
                 <li><a class="btn btn-outline nav-btn" href="./PrincsOfWork.php">Принципи роботи</a></li>
                 <li><a class="btn btn-outline nav-btn" href="./SpheresOfService.php">Сфера обслуговування</a></li>
+                <li><a class="btn btn-outline nav-btn" href="./Vendors.php">Виробники</a></li>
                 <li><a class="btn btn-outline nav-btn" href="./Properties.php">Характеристики</a></li>
                 <li><a class="btn btn-outline nav-btn" href="./AirDryers.php">Осушувачі повітря</a></li>
                 <li><a class="btn btn-outline nav-btn" href="./logout.php">Вийти</a></li>

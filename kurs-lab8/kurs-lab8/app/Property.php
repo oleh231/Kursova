@@ -8,27 +8,6 @@ class Property extends BaseEntity{
         $this->name=$name;
         $this->units=$units;
     }
-    public function display(){
-        echo $this->id.". ".$this->name." <i>(".$this->units.")</i></br>";
-    }
-    public function update($name, $units){
-        $this->name=$name;
-        $this->units=$units;
-    }
-    public function getAsJSON(){
-        return '{
-            "id": "'.$this->id.'",
-            "name": "'.$this->name.'",
-            "units": "'.$this->units.'"
-        }';
-    }
-    public function getAsXML(){
-        return '<property>
-                    <id>'.$this->id.'</id>
-                    <name>'.$this->name.'</name>
-                    <units>'.$this->units.'</units>
-                </property>';
-    }
     public function getAsAssociativeArray(){
         return [
                 'id'=>$this->id,
@@ -56,8 +35,5 @@ class Property extends BaseEntity{
         $this->id=null;
         $this->name=null;
         $this->units=null;
-    }
-    public function getAsIndexedArray(){
-        return [$this->name,$this->units];
     }
 }

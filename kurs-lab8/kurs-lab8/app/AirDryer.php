@@ -3,71 +3,37 @@ require_once('BaseEntity.php');
 require_once('DBConnect.php');
 class AirDryer extends BaseEntity{
     private $model;
-    private $vendor;
+    private $vendorid;
+    private $vendorname;
     private $price;
 	private $princOfWorkid;
     private $princOfWorkname;
 	private $sphereOfServiceid;
     private $sphereOfServicename;
-    public function __construct($id,$model,$vendor,$price,$princOfWorkid,$princOfWorkname,$sphereOfServiceid,$sphereOfServicename){
+    public function __construct($id,$model,$vendorid,$vendorname,$price,$princOfWorkid,$princOfWorkname,$sphereOfServiceid,$sphereOfServicename){
         $this->id=$id;
         $this->model=$model;
-        $this->vendor=$vendor;
+        $this->vendorid=$vendorid;
+        $this->vendorname=$vendorname;
         $this->price=$price;
         $this->princOfWorkid=$princOfWorkid;
         $this->princOfWorkname=$princOfWorkname;
         $this->sphereOfServiceid=$sphereOfServiceid;
         $this->sphereOfServicename=$sphereOfServicename;
     }
-    public function display(){
-        echo $this->id.". ".$this->vendor." ".$this->model."</br>";
-        echo "Принцип роботи: <i>".$this->princOfWorkid."</i></br>";
-		echo "Сфера обслуговування: <i>".$this->sphereOfServiceid."</i></br>";
-        echo "Ціна: <b>".$this->price."</b> грн</br>";
-    }
-    public function update($model,$vendor,$price,$princOfWorkid,$sphereOfServiceid){
-        $this->model=$model;
-        $this->vendor=$vendor;
-        $this->price=$price;
-        $this->princOfWorkid=$princOfWorkid;
-        $this->sphereOfServiceid=$sphereOfServiceid;
-    }
     public function __destruct(){
         $this->id=null;
         $this->model=null;
-        $this->vendor=null;
+        $this->vendorid=null;
         $this->price=null;
         $this->princOfWorkid=null;
 		$this->sphereOfServiceid=null;
-    }
-    public function getAsJSON(){
-        return '{
-            "id": "'.$this->id.'",
-            "model": "'.$this->model.'",
-            "vendor": "'.$this->vendor.'",
-            "price": "'.$this->price.'",
-            "princofworkid": "'.$this->princOfWorkid.'",
-            "princofworkname": "'.$this->princOfWorkname.'",
-            "sphereofserviceid": "'.$this->sphereOfServiceid.'",
-            "sphereofservicename": "'.$this->sphereOfServicename.'",
-            "properties":'.json_encode($this->getAirDryersProperties()).'
-        }';
-    }
-    public function getAsXML(){
-        return '<airdryer>
-                    <id>'.$this->id.'</id>
-                    <model>'.$this->model.'</model>
-                    <vendor>'.$this->vendor.'</vendor>
-                    <price>'.$this->price.'</price>
-                    <princofwork>'.$this->princOfWorkid.'</princofwork>
-                    <sphereofservice>'.$this->sphereOfServiceid.'</sphereofservice>
-                </airdryer>';
     }
     public function getAsAssociativeArray(){
         return [
                 'id'=>$this->id,
                 'model'=>$this->model,
-                'vendor'=>$this->vendor,
+                'vendorid'=>$this->vendorid,
                 'price'=>$this->price,
                 'princOfWorkid'=>$this->princOfWorkid,
                 'sphereOfServiceid'=>$this->sphereOfServiceid
@@ -97,7 +63,7 @@ class AirDryer extends BaseEntity{
         return '<tr>
                     <td>'.$this->id.'</td>
                     <td>'.$this->model.'</td>
-                    <td>'.$this->vendor.'</td>
+                    <td>'.$this->vendorname.'</td>
                     <td>'.$this->princOfWorkname.'</td>
                     <td>'.$this->sphereOfServicename.'</td>
                     <td>'.$this->price.'</td>
@@ -107,8 +73,5 @@ class AirDryer extends BaseEntity{
                         <a class="btn btn-danger" href="./AirDryers.php?action=delete&id='.$this->id.'">Видалити</a>
                     </td>
                 </tr>';
-    }
-    public function getAsIndexedArray(){
-        return [$this->model,$this->vendor,$this->price,$this->princOfWorkid,$this->sphereOfServiceid];
     }
 }
